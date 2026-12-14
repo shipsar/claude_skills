@@ -75,6 +75,8 @@ Also design for: offline, partial data, very slow networks, and permissions deni
 
 Words are design material. Every string has one job: help the person understand and act.
 
+For voice and tone, full microcopy patterns (permissions, notifications, paywalls), and removing AI-writing tells from copy, use the companion skill [`react-native-humanizer-ui-ux`](../../react-native-humanizer-ui-ux/SKILL.md).
+
 - Write from the user's side, in plain words. People manage "notifications", not "webhook config".
 - Use active voice and specific verbs. A button says exactly what happens: "Save changes", "Send invoice", "Delete 3 photos", not "Submit", "OK" or "Continue".
 - Keep the same verb through a flow: "Publish" → "Publishing…" → "Published".

@@ -33,6 +33,8 @@ Load the reference that matches the job. Do not load all of them.
 | Lists, images, jank, slow startup | `references/performance.md` |
 | Reviewing or auditing existing UI | `references/review-checklist.md` |
 
+For voice, tone, microcopy and making the app feel human, also use the companion skill [`react-native-humanizer-ui-ux`](../react-native-humanizer-ui-ux/SKILL.md).
+
 ## The workflow
 
 ### 1. Adopt before you build
