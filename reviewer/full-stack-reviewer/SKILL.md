@@ -2,7 +2,7 @@
 name: full-stack-reviewer
 description: Review a whole codebase, a branch or a pull request end to end by running every relevant check in this skills repo and producing one prioritised report. Detects the stack (React Native and Expo, Next.js and React web, Node, Python, Go, Java or other backends, PostgreSQL, MySQL, MongoDB, SEO-facing sites), picks the matching skills (security audit, bug hunters, senior code review, architecture, hosting, server ops, database issues, UI/UX, humanizer copy, accessibility, SEO, testing, git and PR hygiene, docs), runs their checklists in risk order, optionally in parallel fresh-context passes, verifies each finding, removes duplicates, rates everything on one severity scale with evidence and a fix, and ends with a clear verdict. Includes a master checklist that works even when the other skills aren't installed. Use when asked to "review everything", "audit this repo", "full review", "is this ready to ship", "pre-release check", or to review a large or cross-cutting pull request.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   sources: "Orchestration merged from review skills and guides published by Anthropic, Sentry, Trail of Bits, obra/superpowers, Addy Osmani, Seth Hobson's agents, Garry Tan's gstack, Matt Pocock and Google, routing to the skills in this repository. See SOURCES.md."
 ---
 
@@ -33,6 +33,10 @@ Every skill in this repository is a specialist. `references/routing.md` says how
 | Accessibility | `accessibility/audit/accessibility-audit` |
 | SEO | `seo/audit/seo-audit` |
 | Tests and QA | `testing/qa/testing-qa` |
+| React Native / Expo tests | `react-native/testing/react-native-testing` |
+| Next.js / React web tests | `web/nextjs/testing/nextjs-testing` |
+| Backend tests (API, integration, contract, performance) | `backend/testing/backend-testing` |
+| Database tests and migration safety | `database/testing/database-testing` |
 | Git and pull request hygiene | `workflow/git-pr/git-pr-workflow` |
 | Documentation | `workflow/docs/technical-docs` |
 | Spec conformance and done-ness | `workflow/planning/spec-plan-build` |

@@ -10,6 +10,7 @@ Agent skills for building, running, reviewing and securing backends: APIs, servi
 | [`server/`](server/) | [`backend-server-ops`](server/backend-server-ops/SKILL.md): observability, SLOs, alerting, incidents and capacity |
 | [`code-quality/`](code-quality/) | [`senior-code-review`](code-quality/senior-code-review/SKILL.md): senior-level code review and code health |
 | [`security/`](security/) | [`backend-security-audit`](security/backend-security-audit/SKILL.md): ethical hacker security audit (OWASP Top 10 and API Top 10) |
+| [`testing/`](testing/) | [`backend-testing`](testing/backend-testing/SKILL.md): unit, integration with Testcontainers, API, Pact contract, async and k6 performance tests |
 
 ## Install all of them
 

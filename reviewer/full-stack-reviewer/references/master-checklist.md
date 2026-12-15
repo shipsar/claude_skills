@@ -100,7 +100,7 @@ Mark each item: pass, fail (becomes a finding), not applicable, or not checked (
 - [ ] Builds and updates: native config in config plugins (not hand-edited generated folders), runtime version and OTA update compatibility, EAS profiles correct.
 - [ ] Dates and time zones, i18n and RTL where supported.
 
-## 6. Tests  (`testing-qa`)
+## 6. Tests  (`testing-qa` and the stack testing skills)
 
 - [ ] Risky paths (money, auth, permissions, data writes, migrations) have tests at the right level.
 - [ ] Changed behaviour has tests that would fail without the change; bug fixes have regression tests.
@@ -108,6 +108,10 @@ Mark each item: pass, fail (becomes a finding), not applicable, or not checked (
 - [ ] Integration tests use the real database engine; external services stubbed.
 - [ ] Critical user journeys covered end to end; flaky tests tracked, not retried silently.
 - [ ] CI runs the same commands as local, on every target platform.
+- [ ] React Native (`react-native-testing`): RNTL queries by role or label with `userEvent`; native modules mocked in setup, not per test; e2e flows use `testID` and wait for conditions; release build checked on both platforms.
+- [ ] Next.js (`nextjs-testing`): async Server Components, navigation and caching tested in Playwright against `next build`; Server Actions and Route Handlers tested for auth, validation and failures; no `waitForTimeout`.
+- [ ] Backend (`backend-testing`): every endpoint has auth, other-tenant, validation and dependency-failure tests; Testcontainers with pinned images; contract tests gate deploys; async tests poll for outcomes.
+- [ ] Database (`database-testing`): schema built by migrations; data migrations tested before and after; migration linter run; constraints and RLS policies tested as the app's role.
 
 ## 7. Hosting, deploys and operations  (`backend-hosting`, `backend-server-ops`)
 
