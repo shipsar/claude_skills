@@ -1,0 +1,21 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local tooling
+node_modules/
+__pycache__/
+.venv/
+venv/
+
+# Packaged skills and test output
+*.zip
+.lighthouseci/
+
+# Secrets never belong in this repo
+.env
+.env.*
+!.env.example

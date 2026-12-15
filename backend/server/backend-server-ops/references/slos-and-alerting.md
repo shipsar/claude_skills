@@ -1,5 +1,16 @@
 # SLIs, SLOs, error budgets and alerting
 
+## Contents
+
+1. Terms
+2. Choosing SLIs
+3. Setting targets
+4. Error budget policy
+5. Alerting on burn rate
+6. Other alerts worth having
+7. Alert hygiene
+8. On-call basics
+
 ## Terms
 
 - **SLI (indicator):** a measured ratio of good events to valid events. "Proportion of checkout API requests that return a non-5xx response in under 500 ms."

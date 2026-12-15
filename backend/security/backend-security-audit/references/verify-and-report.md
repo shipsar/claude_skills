@@ -2,6 +2,16 @@
 
 Most automated security findings are false positives. The value of an audit is in separating real, exploitable issues from noise, and handing over fixes the team can ship.
 
+## Contents
+
+1. Verify every candidate
+2. Confidence
+3. Severity
+4. Report format
+5. Fixing
+6. Variant analysis
+7. Reviewing a diff or pull request
+
 ## 1. Verify every candidate
 
 Answer these for each candidate before calling it a finding.

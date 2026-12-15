@@ -6,6 +6,24 @@ These bugs pass every single-user test. Assume any handler can run twice at the 
 
 ---
 
+## Contents
+
+1. Lost update (read-modify-write race)
+2. Check-then-act (TOCTOU)
+3. Double submit and duplicate requests
+4. Non-idempotent consumers (queues, webhooks, cron)
+5. Work outside the transaction
+6. External side effects inside a transaction
+7. Dual write
+8. Wrong isolation level assumptions
+9. Deadlocks
+10. Long-running transactions and migrations
+11. Shared mutable state in the process
+12. Async pitfalls
+13. Event-loop or thread-pool starvation
+14. Distributed locks that aren't
+15. Ordering assumptions
+
 ## Lost update (read-modify-write race)
 
 - **Symptoms:** counters, balances, stock or JSON blobs end up wrong by a little; "my change disappeared"; wrong only under load.

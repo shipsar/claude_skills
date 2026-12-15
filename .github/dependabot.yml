@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Keep the GitHub Actions used in CI on supported versions.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
