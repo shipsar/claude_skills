@@ -1,6 +1,6 @@
 # Landing pages
 
-How to plan a marketing or landing page so it reads as a designed story about one product, not a template filled with that product's words. Use it with `design-direction.md` (the look) and `visual-review.md` (checking the result).
+How to plan a marketing or landing page so it reads as a designed story about one product, not a template filled with that product's words. Decide which sections it needs with `section-research.md`, give each a visual with `visual-assets.md`, set the look with `design-direction.md`, and check the result with `visual-review.md`.
 
 ## Contents
 
@@ -30,8 +30,8 @@ The skeleton is not wrong; it is empty. It would fit any product, so it says not
 
 ## 3. Edit the content before laying it out
 
-- **Rank the features.** Choose the two or three that make someone install. Give those real space (a screen, an image, a sentence set large). List the rest in one compact, plain list, or leave them for the app to reveal. Eight equal tiles say "we could not decide".
-- **Merge sections that say the same thing.** "How it works" and "features" often overlap.
+- **Rank the features.** Choose the two to four that make someone install. Give each its own section with its own visual (a screen, an illustration, a short loop) and a benefit-led headline. List the rest in one compact list with small visuals. Eight equal tiles say "we could not decide", but so does a page that mentions its main features only in a list.
+- **Merge sections that say the same thing.** "How it works" and "features" often overlap. Merging is not the same as thinning: the page still needs the depth in `section-research.md` §5.
 - **Cut sections that exist only because templates have them.** No stats row without real, sourced numbers. No testimonials without real, permitted quotes. No logo wall without real customers.
 - **Keep what the subject needs.** For health, money, safety or children, trust and safety information is part of the message, not an afterthought; design it as carefully as the hero.
 
@@ -67,7 +67,8 @@ On phones, the headline and the action fit in the first screen; the product imag
 
 - **Mobile apps:** real screenshots of the app in a device frame, or cropped to the phone's outline with real radius and shadow. Show the moment that matters (the call screen, the result, the chat). Two or three screens at different angles or overlapping read as a product; one centered phone reads as a template, so compose them.
 - **Web apps:** a real screenshot at a size where its text is legible, or an embedded interactive demo. Crop to the interesting part rather than shrinking the whole UI.
-- **No screenshots yet:** rebuild the key screen in HTML/CSS from the app, mark it as a mock-up to the user, and keep it `aria-hidden` with no fake interactive affordances on the page.
+- **No screenshots yet:** rebuild the key screens in HTML/CSS from the app, mark them as mock-ups to the user, and keep them `aria-hidden` with no fake interactive affordances on the page.
+- **Beyond the hero:** show the product again further down: one screen per main feature, and a look-inside section (gallery, carousel or demo). See `visual-assets.md` §5.
 - **Physical or service products:** photography of the real thing, people and places.
 
 ## 7. Proof, safety and trust
@@ -99,12 +100,14 @@ Write this as part of the design plan, before code:
 ```
 Message: <one sentence>
 Action:  <label> -> <destination>
-1. First screen  | form: <e.g. huge headline left, two phone screens right, dark> | content: ...
-2. <section>     | form: <different from 1 in width/background/density>       | content: ...
-3. <section>     | form: ...                                                   | content: ...
+Compared: <the six to eight pages from section-research.md, with dates>
+| # | Section      | Why (sites / question)      | Content source   | Visual (kind, source)              | Form                              |
+| 1 | First screen | all 7 pages; what is it      | brief            | 2 app screens, overlapping (rebuild) | huge headline left, screens right, dark |
+| 2 | <section>    | ...                          | ...              | ...                                 | differs from 1 in width/background/density |
 ...
-Cut: <sections or features left out, and why>
+Cut: <sections left out, and why: no real content, not needed>
+Asked the user for: <assets and content>
 Memorable thing: <where it appears>
 ```
 
-Read the "form" column top to bottom. If two neighbors match, or the column reads like the default stack in §1, change it before you build.
+Read the columns top to bottom. If two neighbors share a form, if the form column reads like the default stack in §1, if the page is thinner than `section-research.md` §5 without a stated reason, or if a row has no visual and is not one of the one or two deliberate type-only sections, change the plan before you build.

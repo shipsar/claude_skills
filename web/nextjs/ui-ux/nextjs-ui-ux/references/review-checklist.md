@@ -5,7 +5,7 @@ Use this to review a page you just built or to audit an existing app. For anythi
 ## Contents
 
 1. Fast pass (every page)
-2. The 34 tells of generic, generated web UI
+2. The 36 tells of generic, generated web UI
 3. Grep checks
 4. Things only a running browser shows
 5. Output format
@@ -52,7 +52,7 @@ Use this to review a page you just built or to audit an existing app. For anythi
 - [ ] Heavy client libraries loaded on demand; no barrel imports of big libraries in client code.
 - [ ] Long lists virtualized or paginated.
 
-## 2. The 34 tells of generic, generated web UI
+## 2. The 36 tells of generic, generated web UI
 
 These are review prompts, not blanket bans. Flag a tell when it hurts the task, readability, accessibility or performance, or when it appears only because it is the default.
 
@@ -92,6 +92,8 @@ These are review prompts, not blanket bans. Flag a tell when it hurts the task, 
 | 32 | Brand mismatch | App icon or logo in one color family, site in another | Derive the palette from the logo and product screens |
 | 33 | Imitation store badge | A hand-built "Get it on Google Play" or App Store button | The official badge artwork, used as the store's rules say |
 | 34 | Shipped placeholder | `[Company legal name]`, `[price]`, `TODO`, "Lorem" or `example.com` visible on the live page | Fill it, or list it for the user and keep it off the live page (`visual-review.md` §6) |
+| 35 | Text-only page | Only the hero has an image; every other section is a heading and paragraphs on a colored band | A visual for every section (`visual-assets.md`): screens, SVG illustration or diagram, licensed photos |
+| 36 | Thin page | Five or six short sections; main features mentioned only in a list; no look inside the product | Research the category's pages and meet the depth in `section-research.md` §5 |
 
 ## 3. Grep checks
 

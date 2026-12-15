@@ -174,6 +174,7 @@ Set three numbers from 1 to 10 and let them drive concrete choices.
 - **Illustration** only when it has a style that belongs to the brand. Generic flat people and abstract 3D shapes are decoration.
 - **Abstract shapes** (orbs, blobs, gradients, glows) are never the main image. They may support a direction that is truly about light or sound, as texture, behind real content.
 - Every image has real dimensions, `sizes`, and `priority`/`preload` if it is the hero (LCP).
+- Every section needs a visual; how to make SVG illustrations, use licensed assets, recreate screens and add 3D is in `visual-assets.md`.
 
 ## 11. A worked example
 

@@ -60,6 +60,10 @@ Version 1 produced a real landing page (for an anonymous listening app) that fol
 
 All of this is written in this skill's own words.
 
+## Version 2.1.0 (15 December 2026)
+
+A site rebuilt with the previous version still had too few sections and almost no images beyond the hero. This version adds a research step (study six to eight comparable pages or apps, list their sections or screens and visuals, and derive the plan from them, with a minimum depth for marketing pages) and a visual-asset step (a visual for every section or key screen, asked for, made or licensed, with an honest account of what Claude cannot make). The screenshot review now fails sparse or text-only pages. The section library and category starting points are general practice written in this skill's own words. Asset sources named in `references/visual-assets.md` (Unsplash, Pexels, Openverse, unDraw, Open Peeps, Lucide, Phosphor, Tabler, Heroicons, Material Symbols, Poly Pizza, Sketchfab, three.js, React Three Fiber) are pointers only; the skill tells the model to read each licence at the time of use.
+
 ## Licenses
 
 - MIT: Vercel (`web-interface-guidelines`, `agent-skills`, `next.js`), shadcn/ui, Emil Kowalski, Addy Osmani (both repositories).
