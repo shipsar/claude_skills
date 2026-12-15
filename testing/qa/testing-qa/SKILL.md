@@ -30,7 +30,7 @@ Load only the reference that matches the job.
 | Manual or exploratory QA of a feature, release QA, writing a bug report | `references/qa-pass-and-bug-reports.md` |
 | Reviewing the tests in a PR, or auditing a project's test suite | `references/review-checklist.md` |
 
-Related skills in this repo: bugs found while testing go to the matching bug skill (`frontend-nextjs-bug-analyse`, `frontend-expo-bug-analyse`, `backend-bug-hunter`); accessibility checks go to `accessibility-audit`.
+Related skills in this repo: bugs found while testing go to the matching bug skill (`frontend-nextjs-bug-analyse`, `frontend-expo-bug-analyse`, `backend-bug-hunter`); accessibility checks go to `accessibility-audit`. For stack-specific tools and traps, load the matching testing skill alongside this one: `react-native-testing`, `nextjs-testing`, `backend-testing` or `database-testing`.
 
 ## The workflow
 
