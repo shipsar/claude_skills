@@ -39,6 +39,10 @@ Platform foundations referenced throughout: [Apple Human Interface Guidelines](h
 - **Inline styles versus `StyleSheet.create`.** Expo prefers inline styles; Vercel prefers `StyleSheet.create` or NativeWind. This skill defers to the project's existing styling system and asks only for consistency and tokens.
 - **Button label case.** Vercel's web guidelines use Title Case; Apple and Google's mobile guidance and Anthropic's skill use sentence case. This skill uses sentence case unless the brand says otherwise.
 
+## Version 1.1.0 (15 December 2026)
+
+The web companion skill (`nextjs-ui-ux` v1) produced a real landing page that followed every rule and still looked like a template. The same weaknesses were in this skill, so it got the same fixes, written in this skill's own words: gather references before designing (Mobbin, Page Flows, store editorial picks, the subject's world), start the palette from the app icon, sketch three directions and commit to one, a mandatory screenshot review on a simulator or device with a scoring rubric and at least two rounds (`references/visual-review.md`), a ship gate for placeholders, and five new tells (calm-app look, icon tile grid, brand mismatch, fake controls, shipped placeholder). The "show the model good references first" idea was also the theme of short Instagram reels the repository owner shared (captions read, 15 December 2026); nothing else was taken from them.
+
 ## Licenses
 
 - MIT sources: Expo, Vercel (both repositories), Callstack, Software Mansion.

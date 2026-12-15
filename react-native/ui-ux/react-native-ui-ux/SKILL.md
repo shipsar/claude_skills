@@ -1,8 +1,8 @@
 ---
 name: react-native-ui-ux
-description: Design and build beautiful, native-feeling React Native and Expo screens, or review existing ones. Covers design direction, design tokens and reusable components, iOS and Android platform idioms, motion, gestures and haptics, accessibility, copy, the four screen states, and performance that users can feel. Use when creating or restyling a screen, component, theme or flow in a React Native or Expo app, when a screen looks generic or "AI-generated", or when asked to audit mobile UI/UX.
+description: Design and build beautiful, native-feeling React Native and Expo screens, or review existing ones. Starts from references and one committed direction, and checks the result in simulator or device screenshots before calling it done. Covers design direction, design tokens and reusable components, iOS and Android platform idioms, motion, gestures and haptics, accessibility, copy, the four screen states, and performance that users can feel. Use when creating or restyling a screen, component, theme or flow in a React Native or Expo app, when a screen looks generic, bland, templated or "AI-generated", or when asked to audit mobile UI/UX.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   sources: "Merged from 10 skills published by Expo, Anthropic, Vercel, Callstack, Software Mansion, Google and Figma. See SOURCES.md."
 ---
 
@@ -31,6 +31,7 @@ Load the reference that matches the job. Do not load all of them.
 | Any animation, gesture, press feedback or haptic | `references/motion-and-gestures.md` |
 | Forms, empty/error/loading states, copy, accessibility | `references/accessibility-and-content.md` |
 | Lists, images, jank, slow startup | `references/performance.md` |
+| Looking at what you built (every build ends here) | `references/visual-review.md` |
 | Reviewing or auditing existing UI | `references/review-checklist.md` |
 
 For voice, tone, microcopy and making the app feel human, also use the companion skill [`react-native-humanizer-ui-ux`](../react-native-humanizer-ui-ux/SKILL.md).
@@ -46,9 +47,17 @@ In an app that already exists, look before you write.
 - Check the versions of `react-native`, `expo`, `react-native-reanimated` and `react-native-gesture-handler` before using version-specific APIs.
 - If the brief or the user names a visual direction, brand or existing design (Figma, Stitch, a screenshot), follow it exactly. Their words beat every default in this skill.
 
-### 2. Plan the design in a few lines
+### 2. Gather references and commit to a direction
 
-Before writing code for anything new, write a compact plan (see `references/design-direction.md`):
+Rules alone do not produce good design; following "avoid X" lists lands on the nearest default instead. Before designing anything new:
+
+- Collect three to five references: apps the user admires, the best apps in and outside this category, and objects from the subject's world. Note the one trait you take from each. Borrow traits, not layouts.
+- Start the palette from the app icon or logo if there is one.
+- Sketch three directions in a line or two each, reject the safest unless the brief asks for safe, and commit to one. Show the user the choice in two lines before building anything large.
+
+### 3. Plan the design in a few lines
+
+Then write a compact plan (see `references/design-direction.md`):
 
 - **Subject, audience, primary job.** If the brief doesn't say, propose them in one line each.
 - **Palette:** 4 to 6 named colors with roles, built on platform semantic colors, plus at most one brand accent.
@@ -58,16 +67,20 @@ Before writing code for anything new, write a compact plan (see `references/desi
 
 Then review the plan against the brief. If a part of it is what you would produce for any similar app, change it and say why.
 
-### 3. Build on the system
+### 4. Build on the system
 
 - Every repeated value is a token. Components import tokens; screens import components.
 - Use the platform's own navigation, headers, tab bars, sheets, menus and controls. Configure them; do not rebuild them in JavaScript.
 - Every data screen handles four states: loading, error, empty, content.
 - Motion passes the frequency gate in `references/motion-and-gestures.md` before a single line of animation code is written.
 
-### 4. Critique, then ship
+### 5. Look at it, then fix it
 
-Screenshot the result when your environment allows it and check it against `references/review-checklist.md`. Walk the primary task end to end, including one failure and recovery. Try a long title, a missing image, no results, dark mode and the largest text size. Report what you checked and what you could not run.
+Do not call a screen done until you have looked at screenshots of it. Take them on a simulator, emulator or device (`references/visual-review.md` lists the commands): smallest and largest phone, light and dark, the largest text size, and all four states. Score them with the rubric there (template, swap, squint, five-second, brand, thumb and platform tests), fix the worst problem, and shoot again, at least twice. Walk the primary task end to end, including one failure and recovery. If you cannot run the app at all, say so plainly instead of describing how it looks.
+
+### 6. Ship gate
+
+Before you say done, search for anything a user should never see: bracketed placeholders like `[price]`, `TODO`, `lorem`, fake names, invented numbers, controls that look tappable but are not. Replace what you can and list the rest for the user at the top of your reply, not only in a code comment. The commands are in `references/visual-review.md` §5.
 
 ## Non-negotiables
 
@@ -99,7 +112,7 @@ These hold on every screen unless the user explicitly asks otherwise.
 - Icon-only buttons have an `accessibilityLabel`. Custom controls expose `accessibilityRole` and `accessibilityState`.
 - Buttons say what they do ("Save changes", not "Submit"), and the result uses the same verb ("Saved").
 - Errors say what happened and how to fix it, next to the field. Empty screens invite the next action.
-- Never invent data, metrics or testimonials. Use clear placeholders like `[price]` when real content is missing.
+- Never invent data, metrics or testimonials. Use clear placeholders like `[price]` while building when real content is missing, and list every one that remains for the user before you finish. A placeholder that reaches a user is a bug.
 
 **Performance**
 - Long or unknown-length lists use FlashList (or FlatList / Legend List), never `ScrollView` + `.map()`.
@@ -119,15 +132,20 @@ Generated apps cluster around the same defaults. Each is legitimate for some bri
 - `scale: 0.96` on every touchable, including full-width list rows;
 - staggered fade-in on every list, replayed on every visit;
 - a full-screen spinner between every state, or "No items yet" flashing during the first load;
-- copy like "Elevate", "Seamless", "Unleash", fake round metrics, "John Doe".
+- copy like "Elevate", "Seamless", "Unleash", fake round metrics, "John Doe";
+- the calm-app look: a lavender wash, an indigo accent and a glowing orb or blob where real content should be;
+- features as a grid of small icons in tinted rounded squares;
+- a palette that ignores the app icon.
 
-`references/review-checklist.md` has the full list of 20 named tells, what to do instead, and grep checks.
+Naming what to avoid is not enough: the cure is references, a committed direction and looking at the result.
+
+`references/review-checklist.md` has the full list of 25 named tells, what to do instead, and grep checks.
 
 **Spend boldness in one place.** Let one element be memorable: a confident type treatment, a signature color moment, one orchestrated celebration, a distinctive illustration. Keep the rest quiet and disciplined. Before you finish, remove one accessory.
 
 ## Output
 
-When building: write the code, then a few lines at most covering the design plan you followed, the tokens or components you added, and what to check on a real device (gestures, haptics, large text, dark mode). The code is the deliverable; do not pad it into a report.
+When building: write the code, then a few lines at most covering the direction you chose, the design plan you followed, what the screenshots showed and what you fixed, the tokens or components you added, and what to check on a real device (gestures, haptics, large text, dark mode). The code is the deliverable; do not pad it into a report.
 
 When reviewing: group findings by file in `file:line - problem → fix` form, most severe first, and name the tell when one applies. Skip explanations unless the fix is not obvious.
 

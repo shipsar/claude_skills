@@ -26,6 +26,10 @@ Before designing, pin down three things. If the brief does not state them, propo
 
 Use the subject's own world as raw material: its materials, vocabulary, colors, objects and rhythms. Build with real content from the brief throughout. Placeholder copy makes a design feel as templated as placeholder styling.
 
+**Gather references before you design.** Ask the user for apps they admire, and collect three to five yourself: the best apps in this category and outside it (Mobbin and Page Flows show real app screens; App Store and Play Store editorial picks are another source), plus objects from the subject's world. For each, note the one trait worth borrowing: a type treatment, a color moment, how the main screen is composed. Borrow traits, never whole layouts.
+
+**Start from the brand.** If there is an app icon or logo, the palette starts there. A coral icon on an indigo app reads as two products.
+
 ## 2. The design plan
 
 Write this before code. Keep it short; it is a thinking tool, not a deliverable.
@@ -39,6 +43,8 @@ Type:      platform ramp (SF Pro / Roboto) | or <family> for display + platform 
 Layout:    one sentence + ASCII sketch of the main screen
 Density:   1-10    Variance: 1-10    Motion: 1-10
 Memorable: the one place the design spends its boldness
+References: the three to five references and the trait taken from each
+Directions: the three directions considered, the one chosen and why the others lost
 ```
 
 Example ASCII sketch:
@@ -60,6 +66,8 @@ Example ASCII sketch:
 
 ## 3. Review the plan against the brief
 
+Before the plan, sketch three directions in one or two lines each: a safe one, a bold one and one in between, each grounded in the subject's world. Reject the safest unless the brief asks for safe, commit to one, and show the user the choice in two lines before you build anything large. A design that is never committed to comes out as an average of defaults.
+
 Before building, ask of each part of the plan: would I have produced this for any similar app? If yes, it is a default, not a choice. Change it and say in one line what you changed and why.
 
 Common defaults to question:
@@ -68,6 +76,8 @@ Common defaults to question:
 - a cream background with a serif display and a terracotta accent;
 - a near-black background with one acid-green accent;
 - identical rounded cards with the same soft grey shadow for every piece of content;
+- the calm-app look: a lavender or pale wash, an indigo accent and a soft glowing orb or blob instead of real content;
+- a grid of small icons in tinted rounded squares, one per feature;
 - an all-caps tracked label above every heading, numbered markers (01 / 02 / 03) on content that is not a sequence, an arrow appended to every button label.
 
 Any of these is fine when the brief asks for it or the content truly calls for it. They are a problem only when they appear because they are the default.
