@@ -1,5 +1,15 @@
 # Incident response, runbooks and postmortems
 
+## Contents
+
+1. Severity levels
+2. Roles (for SEV1/SEV2)
+3. The flow
+4. Investigation during an incident
+5. Status update template
+6. Runbook template
+7. Postmortem (blameless)
+
 ## Severity levels
 
 | Level | Meaning | Example | Response |

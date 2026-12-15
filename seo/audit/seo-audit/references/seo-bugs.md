@@ -2,6 +2,44 @@
 
 Each entry: **symptom** (what people notice), **detect** (how to confirm), **cause** (where it usually comes from), **fix**. Most are template, config or deployment bugs, so one confirmed case usually means many affected URLs.
 
+## Contents
+
+1. Staging `noindex` or robots.txt shipped to production
+2. Rendering resources blocked in robots.txt
+3. Bot protection or WAF blocks crawlers
+4. Every page canonicalizes to the home page (or one URL)
+5. Canonical, `og:url` or sitemap points to the wrong origin
+6. Canonical points to a redirect, 404 or `noindex` page
+7. Redirect chains, loops and wrong redirect types
+8. Everything redirected to the home page
+9. Soft 404: missing pages return 200
+10. Duplicate URLs from protocol, host, slash, case or parameters
+11. Faceted navigation and parameter explosion
+12. Session IDs or tracking parameters in internal links
+13. Content only appears after JavaScript (client-side rendering)
+14. `noindex` in initial HTML, removed by JavaScript
+15. Links that aren't links
+16. Content or links removed in a redesign
+17. Duplicate or default titles and descriptions
+18. Metadata missing from the server HTML
+19. Broken Open Graph images
+20. hreflang errors
+21. Forced geo-IP or language redirects
+22. Structured data invalid or mismatched
+23. Sitemap lists the wrong URLs
+24. Preview, staging or CDN hostnames indexed
+25. `lastmod` changes on every deploy
+26. Lazy-loaded or late-discovered LCP image, and layout shifts
+27. Paginated pages canonicalized to page 1, or infinite scroll without URLs
+28. Universal Links or App Links stopped working
+29. Thin or near-duplicate template pages
+30. Using retired rich result types
+31. Invalid elements break the `<head>`
+32. Error pages served with 200 during outages
+33. Mixed content and HTTP leftovers
+34. Internal search result pages indexable
+35. Keyword cannibalization
+
 Start from the symptom table, then jump to the entry.
 
 | Symptom | Likely bugs |

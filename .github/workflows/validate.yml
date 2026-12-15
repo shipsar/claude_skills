@@ -1,0 +1,36 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install pyyaml==6.0.3
+
+      - name: Check skills, links, marketplace and secrets
+        run: python scripts/validate-skills.py
+
+      - name: Check the marketplace file is valid JSON
+        run: python -m json.tool .claude-plugin/marketplace.json > /dev/null
+
+      - name: Lint shell scripts
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh')
+          if [ "${#scripts[@]}" -gt 0 ]; then
+            shellcheck --severity=warning "${scripts[@]}"
+          fi

@@ -2,6 +2,17 @@
 
 The code can be perfect and the system still falls because of a leaked key, a default that fails open, a poisoned package or a pipeline that hands secrets to strangers.
 
+## Contents
+
+1. Secrets in the repo
+2. Insecure defaults (fail-open configuration)
+3. Dependencies and supply chain
+4. CI/CD pipelines
+5. Containers
+6. Cloud and infrastructure-as-code
+7. HTTP security headers and transport
+8. Logging and monitoring (A09)
+
 ## 1. Secrets in the repo
 
 **Search the working tree and history:**

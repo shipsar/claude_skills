@@ -1,0 +1,106 @@
+{
+  "name": "shipsar-skills",
+  "description": "Agent skills by Shipsar for mobile, web, backend, databases, SEO, accessibility, testing, workflow and review",
+  "owner": {
+    "name": "Shipsar Developers"
+  },
+  "metadata": {
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "react-native-skills",
+      "description": "React Native and Expo: UI/UX design, human-sounding app copy, and bug analysis",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./react-native/debugging/frontend-expo-bug-analyse",
+        "./react-native/ui-ux/react-native-humanizer-ui-ux",
+        "./react-native/ui-ux/react-native-ui-ux"
+      ]
+    },
+    {
+      "name": "web-skills",
+      "description": "Next.js and React web apps: UI/UX design, frontend bug analysis, and web performance",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./web/nextjs/debugging/frontend-nextjs-bug-analyse",
+        "./web/nextjs/ui-ux/nextjs-ui-ux",
+        "./web/performance/web-performance"
+      ]
+    },
+    {
+      "name": "backend-skills",
+      "description": "Backends: bug hunting, architecture, hosting, server operations, senior code review and security audits",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./backend/architecture/backend-architecture",
+        "./backend/bugs/backend-bug-hunter",
+        "./backend/code-quality/senior-code-review",
+        "./backend/hosting/backend-hosting",
+        "./backend/security/backend-security-audit",
+        "./backend/server/backend-server-ops"
+      ]
+    },
+    {
+      "name": "database-skills",
+      "description": "PostgreSQL, MySQL and MongoDB: finding, diagnosing and fixing database problems",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./database/mongodb/mongodb-issues",
+        "./database/mysql/mysql-issues",
+        "./database/postgresql/postgresql-issues"
+      ]
+    },
+    {
+      "name": "seo-skills",
+      "description": "Search engine optimization audits and fixes",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./seo/audit/seo-audit"
+      ]
+    },
+    {
+      "name": "accessibility-skills",
+      "description": "WCAG 2.2 AA accessibility audits and fixes for web and React Native",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./accessibility/audit/accessibility-audit"
+      ]
+    },
+    {
+      "name": "testing-skills",
+      "description": "Test strategy, TDD, automated tests and QA",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./testing/qa/testing-qa"
+      ]
+    },
+    {
+      "name": "workflow-skills",
+      "description": "Planning, git and pull requests, and technical documentation",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./workflow/docs/technical-docs",
+        "./workflow/git-pr/git-pr-workflow",
+        "./workflow/planning/spec-plan-build"
+      ]
+    },
+    {
+      "name": "reviewer-skills",
+      "description": "Full-stack review that runs every matching skill in this repo and writes one report",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./reviewer/full-stack-reviewer"
+      ]
+    }
+  ]
+}
