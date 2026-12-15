@@ -31,6 +31,7 @@ Signals: a server framework (`express`, `fastify`, `@nestjs/*`, `hono`, `koa`, N
 | `backend-architecture` | Full audits; PRs that add services, APIs, queues, or change boundaries | `references/review-checklist.md` |
 | `backend-hosting` | `Dockerfile`, `docker-compose*`, `.github/workflows`, `k8s/`, `helm/`, `terraform/`, `pulumi/`, `fly.toml`, `render.yaml`, `vercel.json`, `wrangler.toml`; release gates | `references/launch-checklist.md`, `references/containers.md`, `references/ci-cd-and-releases.md` |
 | `backend-server-ops` | Full audits and release gates of anything deployed; logging, metrics, tracing or alert config in the diff | `references/observability.md`, `references/slos-and-alerting.md` |
+| `backend-testing` | Any backend code; tests, Testcontainers, Pact or k6 files in the diff | `references/review-checklist.md` (plus `references/api-tests.md` §2 for new endpoints) |
 
 ## 3. Databases
 
@@ -39,6 +40,7 @@ Signals: a server framework (`express`, `fastify`, `@nestjs/*`, `hono`, `koa`, N
 | `postgresql-issues` | `pg`, `postgres`, `psycopg`, `asyncpg`, `pgx`, Prisma/Drizzle/TypeORM/Sequelize/Knex with `postgresql` provider, Supabase, Neon, `DATABASE_URL=postgres://`, `.sql` migrations with Postgres syntax | `references/review-checklist.md` |
 | `mysql-issues` | `mysql2`, `mysqlclient`, `PyMySQL`, `go-sql-driver/mysql`, Prisma provider `mysql`, PlanetScale, `mysql://` URLs | `references/review-checklist.md` |
 | `mongodb-issues` | `mongodb`, `mongoose`, `pymongo`, `motor`, `mongo-driver`, Spring Data MongoDB, `mongodb+srv://` | `references/review-checklist.md` |
+| `database-testing` | Any database above; any migration, schema, constraint, RLS policy or query change in the diff | `references/review-checklist.md` (plus `references/migration-tests.md` §5 for migrations) |
 
 Migrations folders (`migrations/`, `prisma/migrations/`, `drizzle/`, `alembic/`, `db/migrate/`) in a diff always trigger the matching database review's migration section.
 
@@ -50,6 +52,7 @@ Signals: `next` in dependencies, `app/` or `pages/` with `layout.tsx`/`page.tsx`
 | --- | --- | --- |
 | `frontend-nextjs-bug-analyse` | Any Next.js or React web code | `references/bug-hunt-checklist.md` (and the catalog file for each area touched) |
 | `nextjs-ui-ux` | Pages, layouts, components, styles, Tailwind config, design tokens | `references/review-checklist.md` |
+| `nextjs-testing` | Any Next.js or React web code; Vitest, Jest or Playwright files in the diff | `references/review-checklist.md` |
 | `react-native-humanizer-ui-ux` (copy rules) | User-facing strings, error messages, empty states, emails, notifications | `references/humanizer-review.md` |
 
 Non-React web frameworks (Vue, Svelte, Angular): the Next.js skills' general UI, accessibility, performance and security checks still apply; skip framework-specific items.
@@ -62,6 +65,7 @@ Signals: `react-native`, `expo`, `app.json`/`app.config.*` with `expo`, `eas.jso
 | --- | --- | --- |
 | `frontend-expo-bug-analyse` | Any React Native or Expo code | `references/review-checklist.md` |
 | `react-native-ui-ux` | Screens, components, theme, navigation | `references/review-checklist.md` |
+| `react-native-testing` | Any React Native or Expo code; Jest, Maestro or Detox files in the diff | `references/review-checklist.md` |
 | `react-native-humanizer-ui-ux` | User-facing strings | `references/humanizer-review.md` |
 
 ## 6. Search and accessibility
@@ -83,7 +87,7 @@ Signals: `react-native`, `expo`, `app.json`/`app.config.*` with `expo`, `eas.jso
 
 1. List changed files: `git diff --name-only origin/main...HEAD`.
 2. Map each file to areas with the signals above (path, extension, imports).
-3. Always add security and tests.
+3. Always add security and tests: `testing-qa`, plus the testing skill for each stack the diff touches (`react-native-testing`, `nextjs-testing`, `backend-testing`, `database-testing`).
 4. Add database review if any query, model, schema or migration changed.
 5. Add accessibility and UI/UX if any component, style or user-facing string changed; add humanizer if copy changed.
 6. Add SEO if public page metadata, routing, rendering mode, redirects or `robots`/sitemap changed.

@@ -75,11 +75,15 @@
     },
     {
       "name": "testing-skills",
-      "description": "Test strategy, TDD, automated tests and QA",
+      "description": "Test strategy, TDD and QA, plus testing skills for React Native, Next.js, backends and databases",
       "source": "./",
       "strict": false,
       "skills": [
-        "./testing/qa/testing-qa"
+        "./testing/qa/testing-qa",
+        "./react-native/testing/react-native-testing",
+        "./web/nextjs/testing/nextjs-testing",
+        "./backend/testing/backend-testing",
+        "./database/testing/database-testing"
       ]
     },
     {

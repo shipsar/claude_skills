@@ -45,6 +45,7 @@ if has_dep '"(react-native|expo)"' || has_file '(^|/)(app\.json|eas\.json|metro\
   add_skill "react-native/debugging/frontend-expo-bug-analyse"
   add_skill "react-native/ui-ux/react-native-ui-ux"
   add_skill "react-native/ui-ux/react-native-humanizer-ui-ux"
+  add_skill "react-native/testing/react-native-testing"
   add_skill "accessibility/audit/accessibility-audit"
 fi
 
@@ -61,6 +62,7 @@ fi
 if [ "$WEB" = 1 ]; then
   add_skill "web/nextjs/debugging/frontend-nextjs-bug-analyse"
   add_skill "web/nextjs/ui-ux/nextjs-ui-ux"
+  add_skill "web/nextjs/testing/nextjs-testing"
   add_skill "react-native/ui-ux/react-native-humanizer-ui-ux"
   add_skill "accessibility/audit/accessibility-audit"
   if has_file '(robots\.(txt|ts|js)|sitemap\.(xml|ts|js)|/blog/|/docs/|generateMetadata|/\(marketing\)/)' || has_dep '"(next-sitemap|@astrojs/sitemap)"'; then
@@ -83,12 +85,14 @@ if [ "$BACKEND" = 1 ]; then
   add_skill "backend/bugs/backend-bug-hunter"
   add_skill "backend/code-quality/senior-code-review"
   add_skill "backend/architecture/backend-architecture"
+  add_skill "backend/testing/backend-testing"
 fi
 
 # Databases
-if has_dep '("pg"|postgres|psycopg|asyncpg|jackc/pgx|lib/pq|@supabase/supabase-js|@neondatabase|provider *= *"postgresql")'; then add_stack "PostgreSQL"; add_skill "database/postgresql/postgresql-issues"; fi
-if has_dep '(mysql2|"mysql"|mysqlclient|pymysql|go-sql-driver/mysql|@planetscale|provider *= *"mysql")'; then add_stack "MySQL"; add_skill "database/mysql/mysql-issues"; fi
-if has_dep '(mongodb|mongoose|pymongo|motor|mongo-driver|spring-boot-starter-data-mongodb|provider *= *"mongodb")'; then add_stack "MongoDB"; add_skill "database/mongodb/mongodb-issues"; fi
+DB=0
+if has_dep '("pg"|postgres|psycopg|asyncpg|jackc/pgx|lib/pq|@supabase/supabase-js|@neondatabase|provider *= *"postgresql")'; then add_stack "PostgreSQL"; add_skill "database/postgresql/postgresql-issues"; DB=1; fi
+if has_dep '(mysql2|"mysql"|mysqlclient|pymysql|go-sql-driver/mysql|@planetscale|provider *= *"mysql")'; then add_stack "MySQL"; add_skill "database/mysql/mysql-issues"; DB=1; fi
+if has_dep '(mongodb|mongoose|pymongo|motor|mongo-driver|spring-boot-starter-data-mongodb|provider *= *"mongodb")'; then add_stack "MongoDB"; add_skill "database/mongodb/mongodb-issues"; DB=1; fi
 
 # Hosting and ops
 if has_file '(^|/)(Dockerfile|docker-compose[^/]*\.ya?ml|fly\.toml|render\.yaml|vercel\.json|netlify\.toml|wrangler\.toml|Procfile|app\.yaml)$|(^|/)\.github/workflows/|(^|/)(k8s|kubernetes|helm|charts|terraform|pulumi|infra)/|\.tf$'; then
@@ -104,6 +108,7 @@ if has_file '(SPEC\.md|docs/specs/|/spec/|PRD)'; then add_skill "workflow/planni
 
 # Migrations always worth a look
 MIGR=$(printf '%s\n' "$FILES" | grep -Ei '(^|/)(migrations|prisma/migrations|drizzle|alembic|db/migrate)/' | head -5)
+if [ "$DB" = 1 ] || [ -n "$MIGR" ]; then add_skill "database/testing/database-testing"; fi
 
 echo "Scope: ${BASE:+changes since $BASE in }$(pwd)"
 echo
