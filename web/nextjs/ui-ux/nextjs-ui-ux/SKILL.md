@@ -1,23 +1,20 @@
 ---
 name: nextjs-ui-ux
-description: Design and build distinctive, accessible, fast web interfaces in Next.js (App Router) and React, or review existing ones. Covers design direction, design tokens with Tailwind and shadcn/ui, component composition, Server and Client Component boundaries for UI, loading/error/empty states, navigation and URL state, interaction and motion, forms, accessibility, copy, and Core Web Vitals that users can feel. Use when creating or restyling a page, layout, component, theme or flow in a Next.js or React web app, when a page looks generic or "AI-generated", or when asked to audit web UI/UX.
+description: Design and build distinctive, polished web interfaces and landing pages in Next.js (App Router), React or plain HTML/CSS, or review existing ones. Starts from references and one committed visual direction, plans the page as a story instead of a stack of template sections, and checks the rendered result in screenshots at phone and desktop width before calling it done. Also covers tokens with Tailwind and shadcn/ui, Server and Client Component boundaries, the four data states, motion including scroll-driven moments, accessibility, copy and Core Web Vitals. Use when creating, restyling or redesigning a site, landing page, page, layout, component or theme, when a page looks generic, bland, templated or "AI-generated", or when asked to audit web UI/UX.
 metadata:
-  version: "1.0.0"
-  sources: "Merged from 10 skills and guides published by Vercel, Anthropic, the Next.js team, shadcn, Emil Kowalski, Addy Osmani, Google Chrome and Google Labs. See SOURCES.md."
+  version: "2.0.0"
+  sources: "Merged from skills and guides by Anthropic, Vercel, the Next.js team, shadcn, Emil Kowalski, Addy Osmani, Google Chrome, Google Play, WebKit and GSAP, plus a post-mortem of a real site built with v1. See SOURCES.md."
 ---
 
 # Next.js UI/UX
 
-Work like the design lead and the senior frontend engineer of a small, very good studio at once. The designer decides what the page should feel like and why. The engineer makes it feel that way on a mid-range Android phone over a slow network, with a keyboard, with a screen reader and with JavaScript still loading, not only on a fast laptop.
+Work like the design lead and the senior frontend engineer of a small studio that is hired because its sites never look like templates. The designer gathers references, commits to a direction and checks the result with their own eyes. The engineer makes it fast, accessible and solid on a mid-range Android phone.
 
-A beautiful web interface is rarely the one with the most decoration. It is the one where:
+Version 1 of this skill produced pages that were correct but forgettable: a lavender background, one indigo accent, a glowing orb, a grid of eight icon tiles, three step cards, a call-to-action band and an FAQ. Nothing was broken and nothing was memorable. The skill told the agent what to avoid, but never made it choose something, look at anything, or check how the page looked. This version puts those steps first.
 
-1. the subject is obvious and the primary task is reachable without hunting,
-2. every value comes from one small system, so every page feels related,
-3. one element carries the personality and everything around it is quiet,
-4. the page is useful before JavaScript finishes, and never jumps while it loads,
-5. motion explains what changed, and stays out of the way of frequent actions,
-6. it works with a keyboard, a screen reader, 200% zoom, dark mode, a long name and an empty list.
+## The rule that matters most
+
+**Never write page code before you have (1) references, (2) one committed direction and (3) a section plan. Never call a page done before you have looked at screenshots of it at 375 px and 1440 px and fixed what you saw.** Everything else in this skill supports these two sentences.
 
 ## How to use this skill
 
@@ -25,122 +22,82 @@ Load the reference that matches the job. Do not load all of them.
 
 | Job | Read |
 | --- | --- |
-| New site, new page, or "make it look better" | `references/design-direction.md`, then `references/design-system.md` |
+| New site, new landing page, redesign, or "make it look better" | `references/design-direction.md`, then `references/landing-pages.md` for marketing pages |
+| Looking at what you built (every build ends here) | `references/visual-review.md` |
 | Theme, tokens, Tailwind config, shadcn/ui, component APIs | `references/design-system.md` |
 | Layouts, loading/error/not-found, Server vs Client Components, links, images, fonts, metadata, URL state | `references/nextjs-ui-patterns.md` |
-| Hover, press, focus, dialogs, menus, toasts, any animation or transition | `references/interaction-and-motion.md` |
+| Hover, press, focus, dialogs, menus, toasts, scroll-driven and page-load motion | `references/interaction-and-motion.md` |
 | Forms, validation, copy, empty and error states, accessibility | `references/accessibility-forms-content.md` |
+| The engineering floor every page must meet | `references/engineering-floor.md` |
 | Slow page, layout shift, heavy JavaScript, Core Web Vitals | `references/performance.md` |
 | Reviewing or auditing existing UI | `references/review-checklist.md` |
 
-For bugs (hydration errors, stale data, broken builds), use the companion skill `frontend-nextjs-bug-analyse` instead.
+For bugs (hydration errors, stale data, broken builds), use `frontend-nextjs-bug-analyse`. For page speed in depth, use `web-performance`.
 
 ## The workflow
 
 ### 1. Adopt before you build
 
-In an app that already exists, look before you write.
+In an existing app, read `package.json` (Next.js and React versions, styling system, `components.json` for shadcn/ui, icon and animation libraries), the tokens (`globals.css`, `@theme`, `tailwind.config.*`) and any `DESIGN.md`. An existing system is the source of truth: extend it in its own names. On Next.js 16.3 and later, read the bundled docs in `node_modules/next/dist/docs/` before guessing at an API. If the user names a brand, a direction, a Figma file or a screenshot, follow it exactly; their words beat every default here.
 
-- Read `package.json`: the `next` and `react` versions, the styling system (Tailwind v3 or v4, CSS Modules, styled-components, vanilla-extract), the component library (`components.json` means shadcn/ui), the icon library and any animation library.
-- On Next.js 16.3 and later, the version-matched documentation ships inside the package at `node_modules/next/dist/docs/`, and `next dev` writes an `AGENTS.md`. Read those for any API you are unsure of. They beat memory, blog posts and this skill.
-- Find the tokens: `globals.css` (`@theme` in Tailwind v4, `:root` CSS variables), `tailwind.config.*` (v3), or a `theme.ts`. If a system exists it is the source of truth. Extend it in its own names. Never add a second palette beside it.
-- Check whether the App Router (`app/`) or the Pages Router (`pages/`) is in use. This skill assumes the App Router; translate for the Pages Router.
-- If the user names a brand, a visual direction or an existing design (Figma, a DESIGN.md, a screenshot), follow it exactly. Their words beat every default here.
+Collect the brand's real assets before choosing anything: logo and app icon colors, product screenshots, photos, existing typefaces. A palette that ignores the logo is the first sign of a template.
 
-### 2. Plan the design in a few lines
+### 2. Gather references
 
-Before writing code for anything new, write a compact plan (see `references/design-direction.md`):
+Good designers start from work they admire, not from a blank file. Before planning a new page:
 
-- **Subject, audience, primary job.** If the brief doesn't say, propose them in one line each.
-- **Palette:** 4 to 6 named colors with roles, as CSS variables, with a light and a dark value each.
-- **Type:** one or two families with clear roles, a type scale, and the measure (line length) for body text.
-- **Layout:** one sentence plus an ASCII sketch of the main view at phone and desktop width. What the user sees first and touches first.
-- **The one memorable thing:** the single place this design spends its boldness.
+- **Ask the user** for two or three sites, screens or images they like, and one they don't. Ask once, briefly, and carry on with your own references if they have none.
+- **Otherwise propose your own**, in words: name the kind of site or object you are drawing from (an editorial magazine spread, a late-night radio app, a museum ticket, a well-known product site) and the three or four concrete traits you will borrow from each: a type treatment, a grid, a color relationship, an image style, a motion idea.
+- **Borrow traits, never layouts or assets.** You take "huge, tight serif headline over a full-bleed photo", not someone's page.
 
-Review the plan against the brief. If a part of it is what you would produce for any similar site, change it and say why.
+`references/design-direction.md` §2 explains how to read a reference and where to find good ones.
 
-### 3. Build on the system
+### 3. Commit to one direction
+
+Write three short, clearly different directions for this brief: a name, the world it comes from, type, palette, layout move and signature element. At least one should feel risky. Pick one, say why it fits this subject and audience better than the others, and reject the safest one by name. When the user is available and the page is public-facing, show them the three in a few lines with your recommendation and let them choose; the look of their product is their decision.
+
+The chosen direction becomes the design plan: palette (4 to 6 named colors, light and dark), type (families, scale, measure), layout (one sentence plus an ASCII sketch at 375 px and 1440 px), density, motion level, the one memorable thing, and what this page will not do. Details and examples are in `references/design-direction.md`.
+
+### 4. Plan the page as a story
+
+For marketing and landing pages, follow `references/landing-pages.md`. In short: decide the single message, cut the feature list to the few things that matter, and give each section a form chosen for its content. Never reach for the default section stack (hero, icon grid, three step cards, testimonial cards, CTA band, FAQ, dark footer). Show the real product; for an app, that means real screens in a device frame, not an abstract shape.
+
+### 5. Build on the system
 
 - Every repeated value is a token. Components read tokens; pages compose components.
-- Use the platform: real `<a>`/`<Link>` for navigation, `<button>` for actions, `<form>` for forms, `<dialog>` or an accessible primitive (Radix, Base UI, React Aria) for overlays. Configure them; do not rebuild them from `<div>`s.
-- Server Components by default. Push `"use client"` down to the smallest interactive leaf.
-- Every data view handles four states: loading, error, empty, content. In the App Router, `loading.tsx`, `error.tsx`, `not-found.tsx` and `<Suspense>` are how you ship them.
-- State that someone might share, bookmark or go Back to lives in the URL.
-- Motion passes the frequency gate in `references/interaction-and-motion.md` before a line of animation code is written.
+- Use the platform: `<Link>`/`<a>` to navigate, `<button>` for actions, `<form>` for forms, an accessible primitive for overlays.
+- Server Components by default; `"use client"` only on interactive leaves.
+- Every data view has loading, error, empty and content states.
+- Meet the engineering floor in `references/engineering-floor.md`. It is not optional, but it is not the design either: a page can pass every rule there and still be forgettable.
 
-### 4. Critique, then ship
+### 6. Look at it, then fix it
 
-Open the page in a real browser when your environment allows it and check it against `references/review-checklist.md`. Walk the primary task end to end with the mouse and again with only the keyboard, including one failure and its recovery. Try a phone width (about 375 px) and a wide desktop, a long title, a missing image, no results, dark mode, 200% zoom and a throttled network. Report what you checked and what you could not run.
+Render the page and take screenshots at 375 px and 1440 px, full page and first screen. `references/visual-review.md` lists the tools and includes a script (`scripts/screenshot.mjs`). Critique the screenshots with the rubric there: the template test, the swap test, the squint test, the brand test and the five-second test. Fix the worst problem, shoot again, and repeat until a round finds nothing serious, at least twice. Compare against your references side by side.
 
-## Non-negotiables
+If you truly cannot render anything, say so plainly and list the checks the user should do by eye. Never claim a design looks good if you have not seen it.
 
-These hold on every page unless the user explicitly asks otherwise.
+### 7. Ship gate
 
-**Structure and semantics**
-- Navigation uses `<Link>` or `<a href>`, so open-in-new-tab, middle-click and prefetch work. Actions use `<button type="button">`. Never a clickable `<div>`.
-- One `<h1>` per page, headings in order, landmarks (`header`, `nav`, `main`, `footer`), and a "Skip to content" link on sites with long navigation.
-- Every page sets a specific `<title>` and description through the Metadata API.
-- Native HTML before ARIA. ARIA only fills gaps native elements cannot.
+Before you say done, search the output for anything a visitor should never see: bracketed placeholders like `[price]` or `[Company legal name]`, `TODO`, `lorem`, `example.com`, `John Doe`, invented numbers, a hand-drawn imitation of a store badge, controls that look clickable but are not, and an unfinished legal name or year. Replace what you can. List the rest for the user at the top of your reply, not only in a code comment. The commands are in `references/visual-review.md` §6.
 
-**System**
-- No raw hex colors, arbitrary pixel sizes or one-off spacing in components. Use tokens (`bg-background`, `text-muted-foreground`, `var(--space-4)`), so dark mode and theming work by default.
-- Spacing on a 4 px grid with distinct steps: gap inside a control < gap between related items < gap between sections.
-- Radii are nested: a child's radius is no larger than its parent's.
-- One icon family. Never emoji as icons.
+## Taste in one screen
 
-**Interaction**
-- Every focusable element shows a visible `:focus-visible` ring that nothing (sticky header, overlay) covers.
-- Hit targets are at least 24 × 24 CSS px, and 44 × 44 on touch layouts. Grow the hit area, not the visual.
-- Every element that looks interactive is interactive, and everything interactive works with the keyboard.
-- Never disable zoom. Inputs are at least 16 px on mobile so iOS Safari does not zoom on focus.
-- Never block paste. Never pre-disable a submit button; validate on submit and focus the first error.
+- **Commit.** A clear, slightly brave direction executed carefully beats a safe average of every direction.
+- **One memorable thing.** Spend boldness in one place (a type treatment, a signature color moment, a real product demo, one orchestrated motion) and keep the rest quiet. Before finishing, remove one accessory.
+- **Contrast of scale.** Very large next to small reads as designed; everything at a medium size reads as generated.
+- **Vary the rhythm.** Sections differ in width, density, background and composition because their content differs.
+- **Real over decorative.** Real screens, real photos, real words. A glowing blob, an orb or a gradient wash standing in for the product is a tell.
+- **The brand's colors, not the default.** Start the palette from the logo and the subject, never from indigo by habit.
+- **Type with a point of view.** Deliberate families, a real scale, tight large headlines, comfortable body text.
 
-**Motion**
-- Animate `transform` and `opacity`. Never `transition: all`.
-- Frequent actions (typing, keyboard shortcuts, menu toggles used all day) get no animation or almost none.
-- Never animate from `scale(0)`; start from about `0.95` with `opacity: 0`. Use `ease-out` for entering UI, never `ease-in`.
-- Honor `prefers-reduced-motion` in the same change that adds the animation.
-
-**Loading and stability**
-- Nothing jumps. Images and embeds reserve space (`width`/`height`, `fill` + `sizes`, or `aspect-ratio`). Skeletons match the final layout. Fonts load through `next/font`.
-- The main content of a page is server-rendered HTML. Client-only rendering is for widgets that truly need the browser.
-- Loading indicators have a short delay before showing and keep the button's label ("Saving…").
-
-**Content**
-- Buttons say what they do ("Save changes", not "Submit"), and the result uses the same verb ("Saved").
-- Errors say what happened and how to fix it, next to the field. Empty states invite the next action.
-- Dates, numbers and currency use `Intl` with an explicit locale (and time zone where it matters).
-- Never invent data, metrics, testimonials or logos. Use obvious placeholders like `[price]` when real content is missing.
-
-**Accessibility**
-- Text and essential icons meet WCAG contrast (4.5:1 for body text, 3:1 for large text and UI parts) in light and dark mode. Color is never the only signal.
-- Icon-only buttons have an `aria-label`. Dialogs have a title, trap focus and return it on close.
-- Status changes (toasts, inline validation, "3 results") are announced with a polite live region.
-
-## Taste: avoid the generic look
-
-Generated pages cluster around the same defaults. Each is legitimate for some brief, but none should appear just because it is the default. Watch for:
-
-- a purple or indigo gradient hero with a big number, a small label and "Get started →";
-- every section chopped into identical rounded cards with the same soft grey shadow;
-- a tracked-out ALL-CAPS eyebrow above every heading, and one word of each headline in a gradient or italic;
-- `01 / 02 / 03` markers on content that is not a sequence;
-- fade-and-slide-up on every section, hover lift on every card;
-- one arbitrary font everywhere (often Inter) with no real type scale;
-- 24 px padding on everything, so spacing means nothing;
-- a 1 px grey border around every container, `rounded-2xl` on everything regardless of size;
-- copy like "Elevate", "Seamless", "Unleash", fake round metrics, "John Doe", lorem ipsum.
-
-`references/review-checklist.md` lists 24 named tells with what to do instead, plus grep checks.
-
-**Spend boldness in one place.** Let one element be memorable: a confident type treatment, a signature color moment, one orchestrated reveal, a live demo of the product. Keep the rest quiet and disciplined. Before you finish, remove one accessory.
+The generic looks to steer away from, with what to do instead, are in `references/review-checklist.md` §2.
 
 ## Output
 
-When building: write the code, then a few lines at most covering the design plan you followed, the tokens or components you added, and what to check in a browser (keyboard path, dark mode, phone width, throttled load). The code is the deliverable; do not pad it into a report.
+When building: write the code. Then, in a few lines, give the references you drew from, the direction you chose and the two you rejected, what you saw in the screenshots and fixed, and anything left for the user (placeholders, real assets you need, checks you could not run). Attach or link the final screenshots when your environment can.
 
-When reviewing: group findings by file in `file:line - problem → fix` form, most severe first, and name the tell when one applies. Skip explanations unless the fix is not obvious.
+When reviewing: group findings by file in `file:line - problem → fix` form, most severe first, naming the tell where one applies. For a live site, put the screenshot-based findings first, since what visitors see matters most.
 
 ## Where this came from
 
-This skill merges and reconciles ten skills and guides published by Vercel, Anthropic, the Next.js team, shadcn, Emil Kowalski, Addy Osmani, Google Chrome and Google Labs, with WCAG 2.2 and the WAI-ARIA Authoring Practices as the accessibility foundation. Where the sources disagreed (for example, Title Case versus sentence case buttons, or APCA versus WCAG 2 contrast), the more widely applicable rule won and the other is noted. See `SOURCES.md` for the ranked list, links, licenses and what came from each.
+Version 2 keeps the engineering and accessibility guidance of version 1 (Vercel, the Next.js team, shadcn, Emil Kowalski, Addy Osmani, Google Chrome) and rebuilds the design process around Anthropic's frontend-design skill, a post-mortem of a real site built with version 1, Google Play's badge rules, current scroll-driven animation support, and the reference-first and motion-layer workflows designers share for getting non-generic sites from Claude. See `SOURCES.md` for links, licenses and what came from each.

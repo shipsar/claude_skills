@@ -14,6 +14,7 @@ How controls should respond and when things should move. Most interfaces need le
 8. Reduced motion and touch
 9. Debugging motion
 10. Never ship
+11. Landing-page and scroll-driven motion
 
 ## 1. Interaction basics
 
@@ -126,3 +127,38 @@ Springs suit anything driven by a pointer or a gesture (drag, swipe to dismiss, 
 | Animating `height` with JS every frame | `grid-template-rows: 0fr → 1fr`, a View Transition, or a layout-animation library |
 | Hover-only actions | visible actions or a keyboard path, with hover as polish |
 | Infinite decorative loops | a single meaningful moment, paused for reduced motion |
+
+## 11. Landing-page and scroll-driven motion
+
+Marketing pages are seen rarely, so the frequency gate allows more here: one orchestrated moment that tells the story, not a fade on every section.
+
+**Pick one moment.** Good candidates: a hero that assembles on load (staggered by 60–100 ms, finished within about a second); a headline revealed line by line or word by word as it enters; the product rising or turning into place as you scroll to it; two or three layers moving at slightly different speeds for depth. Everything else is simply there.
+
+**CSS scroll-driven animations first.** `animation-timeline: view()` (progress while an element crosses the viewport) and `scroll()` (progress of a scroll container) run off the main thread and need no library. They are in Chrome and Edge from 115, Safari from 26 and Firefox from 159, so they are now in every major engine. Still treat them as an enhancement: the page must look finished without them.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-duration: 1ms; /* some engines need a non-zero duration */
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+```
+
+**When to use a library.** Pinning a section while its content changes, scrubbed sequences across several elements, and text splitting are easier with GSAP (ScrollTrigger, SplitText; free for commercial use, including the plugins that used to be paid) or Motion (`useScroll`, `useTransform`). Load it only on the page that needs it, in a client component, and clean up on unmount.
+
+**Rules for all of it**
+- Only `transform` and `opacity` (and `clip-path` with care). No animating layout properties on scroll.
+- Never hijack or smooth-scroll the wheel by default; scroll speed and direction stay the user's. No scroll-jacked carousels.
+- Text must be readable without the animation: split text keeps real words in the DOM and an accessible name on the whole line.
+- Reduced motion: no movement, parallax or pinning; content is shown in its final state. Wrap scroll-driven CSS in a reduced-motion query as above.
+- Keep it short: a reveal finishes within the first third of the element's trip through the viewport, so people never read half-faded text.
+- Check it in the screenshots with reduced motion (`visual-review.md` §2) and on a throttled phone profile.
