@@ -126,7 +126,7 @@ Extract when the same markup and behavior appears a third time, when a piece has
 
 ## 9. Self-critique before calling it done
 
-Score the page on four principles, and fix the lowest first:
+Look at screenshots first: the visual review loop in `visual-review.md` decides whether the page is good. Then score the system on four principles, and fix the lowest first:
 
 1. **Hierarchy:** can someone tell in two seconds what the page is and what to do?
 2. **Consistency:** do spacing, radius, color and type come only from the system?

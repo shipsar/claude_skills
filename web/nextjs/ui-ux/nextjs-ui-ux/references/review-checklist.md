@@ -1,11 +1,11 @@
 # Review checklist
 
-Use this to review a page you just built or to audit an existing app. Findings go in `file:line - problem → fix` form, grouped by file, most severe first. Name the tell when one applies. Skip explanations unless the fix is not obvious.
+Use this to review a page you just built or to audit an existing app. For anything visual, start with screenshots and the rubric in `visual-review.md`; this list names what you see and covers the code. Findings go in `file:line - problem → fix` form, grouped by file, most severe first. Name the tell when one applies. Skip explanations unless the fix is not obvious.
 
 ## Contents
 
 1. Fast pass (every page)
-2. The 24 tells of generic, generated web UI
+2. The 34 tells of generic, generated web UI
 3. Grep checks
 4. Things only a running browser shows
 5. Output format
@@ -52,7 +52,7 @@ Use this to review a page you just built or to audit an existing app. Findings g
 - [ ] Heavy client libraries loaded on demand; no barrel imports of big libraries in client code.
 - [ ] Long lists virtualized or paginated.
 
-## 2. The 24 tells of generic, generated web UI
+## 2. The 34 tells of generic, generated web UI
 
 These are review prompts, not blanket bans. Flag a tell when it hurts the task, readability, accessibility or performance, or when it appears only because it is the default.
 
@@ -79,9 +79,19 @@ These are review prompts, not blanket bans. Flag a tell when it hurts the task, 
 | 19 | The disabled submit | Submit greyed out until the form is valid, no explanation | Enabled submit, inline errors, focus first error |
 | 20 | Placeholder as label | Grey placeholder text instead of a label | A visible `<label>`; placeholder as an example |
 | 21 | Emoji icons | ✨ 🚀 ⚡ as feature or nav icons | One icon family |
-| 22 | Filler copy | "Elevate your workflow", "Seamless", "Unleash", lorem ipsum, "John Doe" | Specific copy from the brief; `[placeholder]` where unknown |
+| 22 | Filler copy | "Elevate your workflow", "Seamless", "Unleash", lorem ipsum, "John Doe" | Specific copy from the brief; a marked placeholder while building, listed for the user and gone before shipping |
 | 23 | Generic buttons | "Submit", "Get started", "Learn more" everywhere | Labels that name the action and result |
 | 24 | Dead-end states | Blank lists, "Error" with no action, a 404 with only a logo | Empty, error and not-found states with a next step |
+| 25 | The calm-app look | Lavender or pale wash, indigo accent, a soft glowing orb or blob as the hero image | A palette and image taken from the product and its brand |
+| 26 | Icon tile grid | Six or eight features, each a small icon in a tinted rounded square, title and one line | Rank the features; show two or three properly, in the product |
+| 27 | The landing-page stack | Hero, logo row, feature grid, three steps, trust cards, CTA band, FAQ, footer, all equal weight | A section plan where each section has its own form (`landing-pages.md` §4) |
+| 28 | Pale section washes | Sections told apart only by alternating near-white tints | Real contrast of scale and value: one dark or full-bleed section, big type, open space |
+| 29 | Interchangeable hero | A competitor's logo would fit; the hero says a category, not this product | Pass the swap test in `visual-review.md` §3 |
+| 30 | Abstract art instead of product | Shapes, orbs or illustrations where an app or product screen should be | Real screens, the product in use, or the most characteristic thing in its world |
+| 31 | Fake controls in mock-ups | Chips, toggles or buttons inside a decorative mock that look tappable but do nothing | Make it a real, working demo, or make it plainly a picture (`aria-hidden`, no hover or pointer) |
+| 32 | Brand mismatch | App icon or logo in one color family, site in another | Derive the palette from the logo and product screens |
+| 33 | Imitation store badge | A hand-built "Get it on Google Play" or App Store button | The official badge artwork, used as the store's rules say |
+| 34 | Shipped placeholder | `[Company legal name]`, `[price]`, `TODO`, "Lorem" or `example.com` visible on the live page | Fill it, or list it for the user and keep it off the live page (`visual-review.md` §6) |
 
 ## 3. Grep checks
 
@@ -120,10 +130,15 @@ rg -n 'useSearchParams' app components                                 # each ne
 # Copy tells
 rg -n -i 'elevate|seamless|unleash|supercharge|lorem ipsum|john doe' app components content
 rg -n '>\s*Submit\s*<' app components
+
+# Placeholders that must never reach a visitor (the full ship gate is in visual-review.md §6)
+rg -n '\[[A-Z][A-Za-z ]{2,40}\]' app components content
+rg -n -i 'TODO|FIXME|example\.com|company name' app components content
 ```
 
 ## 4. Things only a running browser shows
 
+- How it looks: screenshots at 375 and 1440 px scored with the rubric in `visual-review.md`. Code review alone cannot tell you a page looks generic.
 - Tab order, focus visibility and focus return after closing overlays.
 - Layout shift during a throttled, cache-disabled load at phone width.
 - Flash of the wrong theme or unstyled text on first load.

@@ -36,7 +36,8 @@ react-native-ui-ux/
     motion-and-gestures.md         frequency gate, springs and curves, gestures, haptics, reduced motion
     accessibility-and-content.md   a11y, Dynamic Type, four screen states, forms, UI writing
     performance.md                 lists, images, re-renders, startup
-    review-checklist.md            fast pass, 20 tells of generic UI, grep checks, output format
+    visual-review.md               simulator screenshots, rubric, ship gate for placeholders
+    review-checklist.md            fast pass, 25 tells of generic UI, grep checks, output format
 
 react-native-humanizer-ui-ux/
   SKILL.md                         what "human" means, workflow, non-negotiables

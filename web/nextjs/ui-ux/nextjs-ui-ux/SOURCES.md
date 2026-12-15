@@ -42,6 +42,24 @@ Considered but not merged: nextlevelbuilder's UI/UX Pro Max (MIT; a large search
 - **Shadows.** Vercel recommends layered shadows; Addy Osmani warns against shadow-heavy design. This skill allows two or three deliberate elevation levels with layered shadows and no shadow on everything.
 - **Fonts.** Anthropic pushes for distinctive, deliberate typefaces; product UI often benefits from the system stack. This skill asks for a deliberate choice for the subject, loaded with `next/font`.
 
+## Version 2.0.0 (15 December 2026)
+
+Version 1 produced a real landing page (for an anonymous listening app) that followed every rule and still looked like a template: lavender wash, indigo accent, a glowing orb in place of the product, a grid of icon tiles, equal-weight sections, an imitation store button and a placeholder left in the footer. Version 2 is a rewrite of the workflow around that post-mortem. What changed and where the ideas came from:
+
+| Idea | Where it came from |
+| --- | --- |
+| Gather references before designing; show the model something good first | Common practice in design studios; also the theme of short Instagram reels by cindiezhu and yashtalks.ai that the repository owner shared (captions read, 15 December 2026) |
+| Three directions, reject the safest, commit to one and write a design plan | Anthropic frontend-design (c82f95b, re-checked 15 December 2026), extended here |
+| A named "landing-page stack" anti-pattern and a section plan where every section has its own form | Post-mortem of the v1 page; galleries such as Awwwards, Godly, Siteinspire, Land-book, Mobbin and Page Flows are named as places to find references |
+| Separate designer, animator and animation-library roles, and a dedicated landing-page skill | Reels by joanna.stoffregen, yashtalks.ai and janm_ux; Nick Saraev's reel on a skill of collected website designs (none of their skill files were available to read, so nothing was taken from them beyond the idea) |
+| Visual review loop with screenshots at 375 and 1440 px, scored with a rubric, at least two rounds | Post-mortem of v1, where the review step was optional; the rubric's tests (template, swap, squint, five-second) are long-standing design critique techniques |
+| Ship gate for placeholders and fake controls | Post-mortem of v1 |
+| Official store badges only | Google Play badge guidelines on Google's partner marketing hub (read 15 December 2026); badge artwork and links from [Google Play brand and marketing resources](https://play.google.com/console/about/brand-and-marketing/) |
+| CSS scroll-driven animations as the first tool for landing-page motion, wrapped in a reduced-motion query | [WebKit, "A guide to Scroll-driven Animations with just CSS"](https://www.webkit.org/blog/17101/a-guide-to-scroll-driven-animations-with-just-css/) (June 2025); support in Firefox 159 reported by InfoQ (December 2026) |
+| GSAP and its formerly paid plugins as free options for pinning and text splitting | Webflow's announcement that GSAP is free for all uses (April 2025) |
+
+All of this is written in this skill's own words.
+
 ## Licenses
 
 - MIT: Vercel (`web-interface-guidelines`, `agent-skills`, `next.js`), shadcn/ui, Emil Kowalski, Addy Osmani (both repositories).

@@ -5,7 +5,7 @@ Use this to review a screen you just built or to audit an existing app. Findings
 ## Contents
 
 1. Fast pass (every screen)
-2. The 20 tells of generic, generated mobile UI
+2. The 25 tells of generic, generated mobile UI
 3. Grep checks
 4. Things only a running app shows
 5. Output format
@@ -45,7 +45,7 @@ Use this to review a screen you just built or to audit an existing app. Findings
 - [ ] Long lists are virtualized with cheap rows; images use `expo-image` with sizes.
 - [ ] No `setState` per frame in scroll or gesture handlers.
 
-## 2. The 20 tells of generic, generated mobile UI
+## 2. The 25 tells of generic, generated mobile UI
 
 These are review prompts, not blanket bans. A card, a gradient or a custom font is fine when the brief calls for it. Flag a tell when it hurts the task, readability, or platform behavior, or appears only because it is the default.
 
@@ -71,6 +71,11 @@ These are review prompts, not blanket bans. A card, a gradient or a custom font 
 | 18 | Dark-mode amnesia | Hardcoded `#fff`, `#000` and greys that break when the theme flips | Semantic colors; brand colors as light/dark pairs |
 | 19 | The spinner blink | Full-screen spinner between states; "No items" flashing before the first load | Four designed states; keep stale content while refreshing |
 | 20 | Keyboard blindness | Input or submit button hidden by the keyboard; buttons needing two taps | Keyboard controller, `keyboardShouldPersistTaps="handled"` |
+| 21 | The calm-app look | Lavender or pale wash, indigo accent, a glowing orb or blob where content should be | A palette and image taken from the product, its icon and its subject |
+| 22 | Icon tile grid | Features as small icons in tinted rounded squares, all the same weight | Rank them; give the main one real space and real content |
+| 23 | Brand mismatch | App icon in one color family, the app in another | Derive the palette from the icon and brand |
+| 24 | Fake controls | Chips or buttons that look tappable but do nothing, in a mock-up or an unfinished screen | Make them work, or make them plainly static |
+| 25 | Shipped placeholder | `[price]`, `TODO`, "Lorem" or a fake name visible in the app or store listing | Fill it, or list it for the user and keep it out of the build (`visual-review.md` §5) |
 
 Bonus tells from web-first skills that also apply on mobile: AI marketing copy ("Elevate", "Seamless"), invented metrics and testimonials, generic placeholder names ("John Doe", "Acme"), all-caps labels above every heading, numbered markers on content that is not a sequence.
 
@@ -122,6 +127,7 @@ rg -n "[\p{Emoji_Presentation}\x{FE0F}]" "$SRC" -g '*.tsx'
 
 Screenshots and code cannot verify these; say so if you could not run the app:
 
+- How it looks: screenshots scored with the rubric in `visual-review.md`. Code review alone cannot tell you a screen looks generic.
 - Visual-only tells: #2, #7, #9, #15, #16 (check both platforms), #17.
 - Behavioral tells: #14 (leave and re-enter a screen), #19 (watch the first load and a refresh), #20 (open the keyboard).
 - Gesture feel: flick, interrupt mid-animation, reverse direction, on a slow Android device in a release build.
