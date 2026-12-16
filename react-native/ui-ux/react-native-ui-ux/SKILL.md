@@ -2,7 +2,7 @@
 name: react-native-ui-ux
 description: Design and build beautiful, native-feeling React Native and Expo screens, or review existing ones. Starts from references and one committed direction, and checks the result in simulator or device screenshots before calling it done. Covers design direction, design tokens and reusable components, iOS and Android platform idioms, motion, gestures and haptics, accessibility, copy, the four screen states, and performance that users can feel. Use when creating or restyling a screen, component, theme or flow in a React Native or Expo app, when a screen looks generic, bland, templated or "AI-generated", or when asked to audit mobile UI/UX.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   sources: "Merged from 10 skills published by Expo, Anthropic, Vercel, Callstack, Software Mansion, Google and Figma. See SOURCES.md."
 ---
 
@@ -31,6 +31,7 @@ Load the reference that matches the job. Do not load all of them.
 | Any animation, gesture, press feedback or haptic | `references/motion-and-gestures.md` |
 | Forms, empty/error/loading states, copy, accessibility | `references/accessibility-and-content.md` |
 | Lists, images, jank, slow startup | `references/performance.md` |
+| Which screens and content a flow needs; illustrations, images, icons, store screenshots | `references/visual-assets.md` |
 | Looking at what you built (every build ends here) | `references/visual-review.md` |
 | Reviewing or auditing existing UI | `references/review-checklist.md` |
 
@@ -52,6 +53,8 @@ In an app that already exists, look before you write.
 Rules alone do not produce good design; following "avoid X" lists lands on the nearest default instead. Before designing anything new:
 
 - Collect three to five references: apps the user admires, the best apps in and outside this category, and objects from the subject's world. Note the one trait you take from each. Borrow traits, not layouts.
+- For a new flow or main screen, study how five to eight comparable apps handle the same job and list their screens and content, so nothing users expect is missing (`references/visual-assets.md` §1).
+- Ask the user once, early, for real assets: app icon, logo, screenshots of the current app, photos and illustrations they own.
 - Start the palette from the app icon or logo if there is one.
 - Sketch three directions in a line or two each, reject the safest unless the brief asks for safe, and commit to one. Show the user the choice in two lines before building anything large.
 
@@ -72,6 +75,7 @@ Then review the plan against the brief. If a part of it is what you would produc
 - Every repeated value is a token. Components import tokens; screens import components.
 - Use the platform's own navigation, headers, tab bars, sheets, menus and controls. Configure them; do not rebuild them in JavaScript.
 - Every data screen handles four states: loading, error, empty, content.
+- Empty states, onboarding steps and key moments get a real visual in one illustration style, not text on a plain background. Claude can draw SVG and Skia; it cannot make photos or detailed 3D from nothing, so ask for or license those (`references/visual-assets.md`).
 - Motion passes the frequency gate in `references/motion-and-gestures.md` before a single line of animation code is written.
 
 ### 5. Look at it, then fix it

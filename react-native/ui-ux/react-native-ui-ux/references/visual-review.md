@@ -45,6 +45,7 @@ Score each from 1 to 5 and write one line on why. Anything under 4 gets fixed be
 | **Brand test** | Do the colors and shapes agree with the app icon and brand? |
 | **Thumb test** | Is the primary action reachable with one thumb, and big enough? |
 | **Platform test** | Does each platform's screen look like it belongs there (headers, tabs, controls, icons)? |
+| **Visual test** | Do empty states, onboarding and key moments have a real visual in one style? Do content cards have real images or designed fallbacks? |
 | **Craft test** | Alignment, spacing steps, consistent radii, nothing truncated or clipped, no text under the notch or home indicator. |
 
 ## 4. The loop

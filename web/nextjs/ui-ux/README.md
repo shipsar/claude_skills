@@ -24,9 +24,11 @@ Then ask Claude to build or review a page, for example "Design the pricing page 
 nextjs-ui-ux/
   SKILL.md                         design-first workflow: references, direction, story, screenshots, ship gate
   SOURCES.md                       sources, links, licenses, what came from each, v2 changes
-  scripts/screenshot.mjs           phone and desktop screenshots with Playwright
+  scripts/screenshot.mjs           phone and desktop screenshots, plus a section audit
   references/
     design-direction.md            references, three directions, design plan, color, type, layout, imagery
+    section-research.md            study the category's best pages, section library, minimum depth
+    visual-assets.md               a visual for every section: screens, SVG, licensed photos, 3D
     landing-pages.md               section plan, one message, showing the product, store badges, footer
     visual-review.md               screenshot loop, rubric, ship gate for placeholders
     engineering-floor.md           the rules every page meets (semantics, system, motion, a11y, assets)

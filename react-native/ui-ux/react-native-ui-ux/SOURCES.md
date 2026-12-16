@@ -43,6 +43,10 @@ Platform foundations referenced throughout: [Apple Human Interface Guidelines](h
 
 The web companion skill (`nextjs-ui-ux` v1) produced a real landing page that followed every rule and still looked like a template. The same weaknesses were in this skill, so it got the same fixes, written in this skill's own words: gather references before designing (Mobbin, Page Flows, store editorial picks, the subject's world), start the palette from the app icon, sketch three directions and commit to one, a mandatory screenshot review on a simulator or device with a scoring rubric and at least two rounds (`references/visual-review.md`), a ship gate for placeholders, and five new tells (calm-app look, icon tile grid, brand mismatch, fake controls, shipped placeholder). The "show the model good references first" idea was also the theme of short Instagram reels the repository owner shared (captions read, 15 December 2026); nothing else was taken from them.
 
+## Version 1.2.0 (15 December 2026)
+
+A site rebuilt with the previous version still had too few sections and almost no images beyond the hero. This version adds a research step (study six to eight comparable pages or apps, list their sections or screens and visuals, and derive the plan from them, with a minimum depth for marketing pages) and a visual-asset step (a visual for every section or key screen, asked for, made or licensed, with an honest account of what Claude cannot make). The screenshot review now fails sparse or text-only pages. Asset and animation libraries named in `references/visual-assets.md` (Mobbin, Page Flows, Unsplash, Pexels, unDraw, Open Peeps, LottieFiles, Rive, Lucide, Phosphor) are pointers only; the skill tells the model to read each licence at the time of use.
+
 ## Licenses
 
 - MIT sources: Expo, Vercel (both repositories), Callstack, Software Mansion.

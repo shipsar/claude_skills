@@ -22,7 +22,7 @@ Use whatever your environment offers, in this order:
 
 Run the production build (`next build && next start`) for the final round; development mode adds overlays and can hide layout shifts.
 
-Then open the images and look at them. Reading the HTML is not looking.
+Then open the images and look at them. Reading the HTML is not looking. The script also prints a section audit: how many sections the page has and which have no image, SVG, canvas or video. Treat a flagged section as a problem unless it is one of your one or two deliberate type-only sections.
 
 ## 2. What to shoot
 
@@ -46,6 +46,8 @@ Score each from 1 to 5 and write one line on why. Anything under 4 gets fixed be
 | **Type test** | Is there a clear size hierarchy (display much larger than body)? Is body text comfortable to read at 375 px, with enough contrast? | Bigger display size, tighter headline leading, darker body text |
 | **Craft test** | Alignment, spacing steps, consistent radii, nothing cut off, no orphaned single words in headlines, images crisp, no horizontal scroll at 375 px. | Fix the specific element |
 | **Reference test** | Next to your references, does it hold up? What do they do that you did not? | Borrow the missing trait |
+| **Depth test** | Does the page cover what the category's best pages cover (`section-research.md` §5)? Would a visitor finish it with questions the page should have answered? | Add the missing sections from the research, with real content |
+| **Visual test** | Scroll the full-page shot: does every section have something to look at? Do the main features each have their own visual? Is there more than the hero image? | Add product screens, an SVG illustration or diagram, licensed photos (`visual-assets.md`) |
 
 ## 4. The loop
 
@@ -80,9 +82,9 @@ rg -n -i '(10x|99\.9%|[0-9]+k\+ users|trusted by)' app components content
 rg -n -i 'get it on|download on the' app components
 ```
 
-Then, by eye in the screenshots: every visible control works; no decorative mock-up looks like a live control; the legal name, year, contact and policies are real; store badges are the official artwork.
+Then, by eye in the screenshots: the page passes the depth and visual tests; every visible control works; no decorative mock-up looks like a live control; the legal name, year, contact and policies are real; store badges are the official artwork.
 
-Anything you could not fill goes at the top of your reply as a list for the user, for example: "Still needed: the company's legal name for the footer; real app screenshots for the hero."
+Anything you could not fill goes at the top of your reply as a list for the user, for example: "Still needed: the company's legal name for the footer; real app screenshots for the hero." Also list stock images and recreated screens, with their sources and licences, so the user can replace or keep them knowingly.
 
 ## 7. When you cannot render
 
