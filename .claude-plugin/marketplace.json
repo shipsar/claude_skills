@@ -1,6 +1,6 @@
 {
   "name": "shipsar-skills",
-  "description": "Agent skills by Shipsar for mobile, web, backend, databases, SEO, accessibility, testing, workflow and review",
+  "description": "Agent skills by Shipsar for mobile, web, backend, databases, SEO, accessibility, testing, workflow, writing and review",
   "owner": {
     "name": "Shipsar Developers"
   },
@@ -95,6 +95,16 @@
         "./workflow/docs/technical-docs",
         "./workflow/git-pr/git-pr-workflow",
         "./workflow/planning/spec-plan-build"
+      ]
+    },
+    {
+      "name": "writing-skills",
+      "description": "Content writing: rewrite any content so it reads as human-written, and check whether a text was likely written by a person or AI",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./writing/detect/ai-content-checker",
+        "./writing/humanize/human-content-writer"
       ]
     },
     {

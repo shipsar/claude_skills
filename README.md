@@ -13,6 +13,7 @@ Agent skills for Claude.
 | [`backend/`](backend/) | APIs, services, workers and jobs: [`bugs/backend-bug-hunter`](backend/bugs/backend-bug-hunter/SKILL.md), [`architecture/backend-architecture`](backend/architecture/backend-architecture/SKILL.md), [`hosting/backend-hosting`](backend/hosting/backend-hosting/SKILL.md), [`server/backend-server-ops`](backend/server/backend-server-ops/SKILL.md), [`code-quality/senior-code-review`](backend/code-quality/senior-code-review/SKILL.md), [`security/backend-security-audit`](backend/security/backend-security-audit/SKILL.md) and [`testing/backend-testing`](backend/testing/backend-testing/SKILL.md) |
 | [`accessibility/`](accessibility/) | [`audit/accessibility-audit`](accessibility/audit/accessibility-audit/SKILL.md): WCAG 2.2 AA audits, fixes and CI guards for web and React Native |
 | [`workflow/`](workflow/) | How software gets built and shipped: [`planning/spec-plan-build`](workflow/planning/spec-plan-build/SKILL.md), [`git-pr/git-pr-workflow`](workflow/git-pr/git-pr-workflow/SKILL.md) and [`docs/technical-docs`](workflow/docs/technical-docs/SKILL.md) |
+| [`writing/`](writing/) | Content writing: [`humanize/human-content-writer`](writing/humanize/human-content-writer/SKILL.md) rewrites any content so it reads as written by a person, and [`detect/ai-content-checker`](writing/detect/ai-content-checker/SKILL.md) reports how likely a text is to be AI-written, with the evidence and limits |
 | [`reviewer/`](reviewer/) | [`full-stack-reviewer`](reviewer/full-stack-reviewer/SKILL.md): detects the stack, runs every matching skill here and writes one prioritised report |
 
 ## Install
@@ -28,7 +29,7 @@ claude plugin install web-skills@shipsar-skills
 
 In Claude Code 2.1.275 or later you can also do it in one step from a session: `/plugin install web-skills --marketplace shipsar/claude_skills`.
 
-Plugins: `react-native-skills`, `web-skills`, `backend-skills`, `database-skills`, `seo-skills`, `accessibility-skills`, `testing-skills`, `workflow-skills` and `reviewer-skills`. Install `reviewer-skills` together with the areas you use, because the reviewer routes to them. Inside a session, `/plugin` does the same. Plugin skills carry the plugin name as a prefix, for example `/web-skills:web-performance`.
+Plugins: `react-native-skills`, `web-skills`, `backend-skills`, `database-skills`, `seo-skills`, `accessibility-skills`, `testing-skills`, `workflow-skills`, `writing-skills` and `reviewer-skills`. Install `reviewer-skills` together with the areas you use, because the reviewer routes to them. Inside a session, `/plugin` does the same. Plugin skills carry the plugin name as a prefix, for example `/web-skills:web-performance`.
 
 Update later with `claude plugin marketplace update shipsar-skills`.
 
