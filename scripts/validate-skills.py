@@ -173,6 +173,33 @@ def check_skill(skill_md: Path, root: Path, rep: Report) -> str | None:
     return str(folder.relative_to(root))
 
 
+def check_agent(path: Path, root: Path, rep: Report) -> str:
+    """Check one agents/*.md file and return its path relative to the repo root."""
+    rel = path.relative_to(root)
+    fm_text, body = split_frontmatter(path.read_text(encoding="utf-8"))
+    if fm_text is None:
+        rep.error(rel, "no YAML frontmatter: the file must start with '---' and close it with '---'")
+        return str(rel)
+    try:
+        fm = yaml.safe_load(fm_text)
+    except yaml.YAMLError as exc:
+        rep.error(rel, f"frontmatter is not valid YAML: {exc}".replace("\n", " "))
+        return str(rel)
+    if not isinstance(fm, dict):
+        rep.error(rel, "frontmatter must be a mapping of keys to values")
+        return str(rel)
+    if fm.get("name") != path.stem:
+        rep.error(rel, f"name '{fm.get('name')}' does not match its file '{path.stem}'")
+    desc = fm.get("description")
+    if not isinstance(desc, str) or not desc.strip():
+        rep.error(rel, "description is missing or empty")
+    if not fm.get("tools"):
+        rep.warn(rel, "no tools listed, so the agent inherits every tool")
+    if not body.strip():
+        rep.error(rel, "the agent has no instructions")
+    return str(rel)
+
+
 def strip_code(text: str) -> str:
     return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
 
@@ -199,7 +226,7 @@ def check_secrets(path: Path, root: Path, rep: Report) -> None:
             rep.error(f"{path.relative_to(root)}:{line}", f"looks like a {label} ({shown}); remove it and rotate it")
 
 
-def check_marketplace(root: Path, skills: set[str], rep: Report) -> None:
+def check_marketplace(root: Path, skills: set[str], agents: set[str], rep: Report) -> None:
     mp_path = root / ".claude-plugin" / "marketplace.json"
     if not mp_path.is_file():
         rep.error(".claude-plugin/marketplace.json", "missing; it is how people install these skills")
@@ -210,6 +237,7 @@ def check_marketplace(root: Path, skills: set[str], rep: Report) -> None:
         rep.error(".claude-plugin/marketplace.json", f"invalid JSON: {exc}")
         return
     listed: dict[str, str] = {}
+    listed_agents: set[str] = set()
     names: set[str] = set()
     for i, plugin in enumerate(mp.get("plugins", [])):
         pname = plugin.get("name", f"plugins[{i}]")
@@ -224,8 +252,15 @@ def check_marketplace(root: Path, skills: set[str], rep: Report) -> None:
                 rep.warn(".claude-plugin/marketplace.json",
                          f"'{entry}' is in both '{listed[path]}' and '{pname}'")
             listed.setdefault(path, pname)
+        for entry in plugin.get("agents", []):
+            path = entry[2:] if entry.startswith("./") else entry
+            if not (root / path).is_file():
+                rep.error(".claude-plugin/marketplace.json", f"plugin '{pname}' lists agent '{entry}', which doesn't exist")
+            listed_agents.add(path)
     for skill in sorted(skills - set(listed)):
         rep.error(".claude-plugin/marketplace.json", f"skill '{skill}' is not listed in any plugin")
+    for agent in sorted(agents - listed_agents):
+        rep.error(".claude-plugin/marketplace.json", f"agent '{agent}' is not listed in any plugin")
 
 
 def walk(root: Path):
@@ -239,6 +274,7 @@ def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     rep = Report()
     skills: set[str] = set()
+    agents: set[str] = set()
     files = sorted(walk(root))
     for path in files:
         if path.name == "SKILL.md":
@@ -247,15 +283,17 @@ def main() -> int:
                 skills.add(skill)
         elif path.name.lower() == "skill.md":
             rep.error(path.relative_to(root), "must be named exactly SKILL.md")
+        if path.parent.name == "agents" and path.suffix == ".md" and path.name != "README.md":
+            agents.add(check_agent(path, root, rep))
         if path.suffix == ".md":
             check_links(path, root, rep)
         if path.suffix in TEXT_SUFFIXES or path.name in {".gitignore"}:
             check_secrets(path, root, rep)
-    check_marketplace(root, skills, rep)
+    check_marketplace(root, skills, agents, rep)
 
     for line in rep.warnings + rep.errors:
         print(line)
-    print(f"\nChecked {len(skills)} skills: {len(rep.errors)} errors, {len(rep.warnings)} warnings.")
+    print(f"\nChecked {len(skills)} skills and {len(agents)} agents: {len(rep.errors)} errors, {len(rep.warnings)} warnings.")
     return 1 if rep.errors else 0
 
 
