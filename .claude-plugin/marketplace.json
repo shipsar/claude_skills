@@ -109,11 +109,18 @@
     },
     {
       "name": "reviewer-skills",
-      "description": "Full-stack review that runs every matching skill in this repo and writes one report",
+      "description": "Full-stack review that runs every matching skill in this repo, plus a deep code audit with researcher and verifier agents",
       "source": "./",
       "strict": false,
       "skills": [
+        "./reviewer/deep-code-audit",
         "./reviewer/full-stack-reviewer"
+      ],
+      "agents": [
+        "./reviewer/agents/architecture-researcher.md",
+        "./reviewer/agents/bug-researcher.md",
+        "./reviewer/agents/finding-verifier.md",
+        "./reviewer/agents/security-researcher.md"
       ]
     }
   ]

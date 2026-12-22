@@ -16,6 +16,10 @@ Thanks for improving these skills. A skill is instructions Claude follows, so tr
 - The folder name and the `name` in `SKILL.md` must be the same.
 - Add the skill to its area README, the root README table and the matching plugin's `skills` list in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 
+## Agents
+
+An agent is one markdown file in an `agents/` folder, such as `reviewer/agents/`. Its frontmatter needs a `name` that matches the file and a `description` that says when to use it. Give it only the `tools` it needs, and list it under `agents` in the matching plugin (auto).
+
 ## SKILL.md template
 
 ```markdown

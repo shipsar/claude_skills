@@ -14,7 +14,7 @@ Agent skills for Claude.
 | [`accessibility/`](accessibility/) | [`audit/accessibility-audit`](accessibility/audit/accessibility-audit/SKILL.md): WCAG 2.2 AA audits, fixes and CI guards for web and React Native |
 | [`workflow/`](workflow/) | How software gets built and shipped: [`planning/spec-plan-build`](workflow/planning/spec-plan-build/SKILL.md), [`git-pr/git-pr-workflow`](workflow/git-pr/git-pr-workflow/SKILL.md) and [`docs/technical-docs`](workflow/docs/technical-docs/SKILL.md) |
 | [`writing/`](writing/) | Content writing: [`humanize/human-content-writer`](writing/humanize/human-content-writer/SKILL.md) rewrites any content so it reads as written by a person, and [`detect/ai-content-checker`](writing/detect/ai-content-checker/SKILL.md) reports how likely a text is to be AI-written, with the evidence and limits |
-| [`reviewer/`](reviewer/) | [`full-stack-reviewer`](reviewer/full-stack-reviewer/SKILL.md): detects the stack, runs every matching skill here and writes one prioritised report |
+| [`reviewer/`](reviewer/) | [`full-stack-reviewer`](reviewer/full-stack-reviewer/SKILL.md): detects the stack, runs every matching skill here and writes one prioritised report. [`deep-code-audit`](reviewer/deep-code-audit/SKILL.md): a deeper hunt for bugs, security holes, architecture problems and gaps, with four [agents](reviewer/agents/) that find problems and then try to disprove them |
 
 ## Install
 
@@ -42,6 +42,12 @@ git clone https://github.com/shipsar/claude_skills.git
 cp -r claude_skills/web/performance/web-performance ~/.claude/skills/
 # or every skill in an area
 for s in claude_skills/backend/*/*/; do cp -r "$s" ~/.claude/skills/; done
+```
+
+To copy the agents as well, put them in `~/.claude/agents/` or a project's `.claude/agents/`:
+
+```bash
+cp claude_skills/reviewer/agents/*.md ~/.claude/agents/
 ```
 
 ### On claude.ai

@@ -41,6 +41,8 @@ Every skill in this repository is a specialist. `references/routing.md` says how
 | Documentation | `workflow/docs/technical-docs` |
 | Spec conformance and done-ness | `workflow/planning/spec-plan-build` |
 
+For a deeper hunt across a whole repository, with separate agents to find and to disprove problems, use `reviewer/deep-code-audit`.
+
 If a specialist skill isn't installed, use its section of `references/master-checklist.md`, which condenses each skill's highest-value checks.
 
 ## How to use this skill
